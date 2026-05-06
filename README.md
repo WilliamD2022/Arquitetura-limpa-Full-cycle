@@ -1,26 +1,46 @@
 # FC Clean Architecture
 
-Projeto simples em TypeScript com os 4 casos de uso da entidade `Product`:
+Projeto em TypeScript baseado no repositório da Full Cycle com:
 
-- `CreateProductUseCase`
-- `FindProductUseCase`
-- `ListProductUseCase`
-- `UpdateProductUseCase`
-
-Cada caso de uso foi implementado com:
-
-- teste de unidade com mocks
-- teste de integração com banco SQLite em memória
+- casos de uso de `Product`
+- API para listagem de produtos
+- testes unitários, integração e E2E
 
 ## Requisitos
 
-- Node.js 16+ 
+- Node.js 16+
 - npm
 
 ## Instalação
 
 ```bash
 npm install
+```
+
+## Rodando a API
+
+```bash
+npm run dev
+```
+
+Servidor padrão:
+
+- `http://localhost:3000`
+
+Endpoint implementado:
+
+- `GET /product`
+
+Exemplo JSON:
+
+```bash
+curl http://localhost:3000/product
+```
+
+Exemplo XML:
+
+```bash
+curl -H "Accept: application/xml" http://localhost:3000/product
 ```
 
 ## Rodando os testes
@@ -31,17 +51,14 @@ Executa TypeScript check e toda a suíte:
 npm test
 ```
 
-Executa com cobertura:
+Executa somente o teste E2E de produtos:
 
 ```bash
-npx jest --coverage
+npx jest src/infrastructure/api/__tests__/product.e2e.spec.ts --runInBand
 ```
 
-## Estrutura dos casos de uso de Product
+Executa os testes dos use cases de produto com cobertura:
 
-Os arquivos ficam em `src/usecase/product` separados por responsabilidade:
-
-- `create`
-- `find`
-- `list`
-- `update`
+```bash
+npx jest src/usecase/product --coverage --collectCoverageFrom='src/usecase/product/**/*.ts' --runInBand
+```
